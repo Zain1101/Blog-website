@@ -1,0 +1,60 @@
+<%- include('partials/header.ejs') %>
+
+<main class="container mt-4 mb-5">
+    <div class="bg-white p-4 p-md-5 rounded-3 shadow-sm border">
+        <h1 class="mb-4 border-bottom pb-3">Edit Your Post</h1>
+
+        <!-- The form's action dynamically points to the correct post's edit URL -->
+        <!-- The method is POST to send the updated data to the server -->
+        <form action="/edit/<%= post.id %>" method="POST">
+            
+            <!-- Author's Name Input -->
+            <div class="mb-3">
+                <label for="authorName" class="form-label">Author's Name</label>
+                <input 
+                    type="text" 
+                    class="form-control" 
+                    id="authorName" 
+                    name="authorName"
+                    required
+                    value="<%= post.autherName %>" 
+                >
+            </div>
+
+            <!-- Blog Title Input -->
+            <div class="mb-3">
+                <label for="blogTitle" class="form-label">Blog Title</label>
+                <input 
+                    type="text" 
+                    class="form-control" 
+                    id="blogTitle" 
+                    name="blogTitle"
+                    required
+                    value="<%= post.blogTitle %>"
+                >
+            </div>
+
+            <!-- Blog Content Textarea -->
+            <div class="mb-3">
+                <label for="blogContent" class="form-label">Content</label>
+                <!-- The content is placed inside the textarea tags -->
+                <textarea 
+                    class="form-control" 
+                    id="blogContent" 
+                    name="blogContent" 
+                    rows="10"
+                    required
+                ><%= post.bolgContent %></textarea>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="d-flex justify-content-end">
+                <a href="/readmore" class="btn btn-secondary me-2">Cancel</a>
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+            </div>
+
+        </form>
+    </div>
+</main>
+
+<%- include('partials/footer.ejs') %>
